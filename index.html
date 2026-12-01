@@ -65,7 +65,7 @@ nav a.cta{background:var(--sindoor);color:#fff7e8;padding:8px 18px;border-radius
 .stat b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.1;color:var(--sindoor);white-space:nowrap}
 .stat span{color:var(--soft);font-size:15px}
 .bar{height:22px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;width:22.3%;background:linear-gradient(90deg,#7a1414,var(--haldi));border-radius:999px}
+.bar i{display:block;height:100%;width:23.1%;transition:width 1s ease;background:linear-gradient(90deg,#7a1414,var(--haldi));border-radius:999px}
 .barlab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:15px;color:var(--soft);margin-top:6px}
 .steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
@@ -144,11 +144,11 @@ footer a{color:#ffd27a}
     <div>
       <div class="ph"><img src="img/sadan.jpg" alt="निर्माणाधीन गौ सदन, स्लैब की शटरिंग" loading="lazy"></div>
       <div class="stats">
-        <div class="stat"><b>₹6,68,400</b><span>31 अक्टूबर की बैठक के बाद से जुटा सहयोग</span></div>
+        <div class="stat"><b id="kj-total">₹6,92,001</b><span>गौ सदन के लिए अब तक जुटा सहयोग</span></div>
         <div class="stat"><b>60+</b><span>परिवार, दुकानें और संस्थाएँ</span></div>
       </div>
-      <div class="bar" role="img" aria-label="स्लैब के लक्ष्य लगभग ₹30 लाख में से ₹6.68 लाख जुटे"><i></i></div>
-      <div class="barlab"><span>₹6.68 लाख जुटे</span><span>स्लैब का लक्ष्य: लगभग ₹30 लाख</span></div>
+      <div class="bar" id="kj-bar" role="img" aria-label="स्लैब के लक्ष्य लगभग ₹30 लाख में से ₹6.92 लाख जुटे"><i></i></div>
+      <div class="barlab"><span id="kj-lakh">₹6.92 लाख जुटे</span><span id="kj-goal">स्लैब का लक्ष्य: लगभग ₹30 लाख</span></div>
     </div>
   </div>
 </div></section>
@@ -225,5 +225,24 @@ for(const b of document.querySelectorAll('.copy')){
   });
 }
 }</script>
+<script>
+/* कुल जमा Google Sheet "Gaushala Website - Kul Jama (public)" से आता है; न मिले तो ऊपर लिखी संख्या ही दिखती है */
+(function(){
+  var URL='https://docs.google.com/spreadsheets/d/1_GBU64gVtEa7OBkmKX8ZTg0G5BiyFP8EENiHD_dhbh8/gviz/tq?tqx=out:csv';
+  function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+  function lakh(n){return '₹'+(n/100000).toFixed(2).replace(/\.?0+$/,'')+' लाख';}
+  fetch(URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+    var d={};t.trim().split(/\r?\n/).forEach(function(l){var c=l.match(/"([^"]*)"/g);if(c&&c.length>1)d[c[0].slice(1,-1)]=c[1].slice(1,-1).replace(/[^0-9.]/g,'');});
+    var tot=parseFloat(d.total),goal=parseFloat(d.goal);
+    if(!(tot>0&&goal>0))return;
+    var pct=Math.min(100,tot/goal*100);
+    document.getElementById('kj-total').textContent=inr(tot);
+    document.getElementById('kj-lakh').textContent=lakh(tot)+' जुटे';
+    document.getElementById('kj-goal').textContent='स्लैब का लक्ष्य: लगभग '+lakh(goal);
+    var b=document.getElementById('kj-bar');b.querySelector('i').style.width=pct.toFixed(1)+'%';
+    b.setAttribute('aria-label','स्लैब के लक्ष्य '+lakh(goal)+' में से '+lakh(tot)+' जुटे');
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
