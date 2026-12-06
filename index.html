@@ -75,7 +75,7 @@ nav a.cta{background:var(--sindoor);color:#fff7e8;padding:8px 18px;border-radius
 .stat b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.1;color:var(--sindoor);white-space:nowrap}
 .stat span{color:var(--soft);font-size:15px}
 .bar{height:22px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;width:23.1%;transition:width 1s ease;background:linear-gradient(90deg,#7a1414,var(--haldi));border-radius:999px}
+.bar i{display:block;height:100%;width:24.1%;transition:width 1s ease;background:linear-gradient(90deg,#7a1414,var(--haldi));border-radius:999px}
 .barlab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:15px;color:var(--soft);margin-top:6px}
 .steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
@@ -104,6 +104,11 @@ dl{margin:0}
 footer{background:#7a1414;color:#fbe7c0;text-align:center;padding:30px max(5vw,18px) 22px;font-size:15px}
 footer .j{font-family:"Rozha One",serif;font-size:26px;color:#ffd27a}
 footer a{color:#ffd27a}
+.donors{columns:3 240px;column-gap:28px;padding:0;margin:22px 0 10px;list-style:none;counter-reset:d}
+.donors li{break-inside:avoid;padding:7px 0 7px 2.2em;border-bottom:1px dashed var(--line);position:relative;font-weight:600;line-height:1.35}
+.donors li::before{counter-increment:d;content:counter(d);position:absolute;left:0;top:7px;color:var(--sindoor);font-size:14px;font-weight:700}
+.donors li span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.gupt{color:var(--soft);font-size:16px;margin:6px 0 0}
 @media(max-width:640px){nav a:not(.cta){display:none}.row dt{width:100%}}
 </style>
 </head>
@@ -111,7 +116,7 @@ footer a{color:#ffd27a}
 
 <div class="toran" aria-hidden="true"><svg viewBox="0 0 1200 46" preserveAspectRatio="xMidYMin slice"><defs><g id="m"><circle r="9" fill="#e8a10f"/><circle r="6" fill="#f2b730"/><circle r="2.6" fill="#c46f05"/></g><g id="l"><path d="M0 0 C6 10 6 22 0 32 C-6 22 -6 10 0 0Z" fill="#2f7a3c"/></g></defs><path d="M0 8 Q600 26 1200 8" stroke="#b0201f" stroke-width="2" fill="none"/><use href="#m" x="20" y="9"/><use href="#l" x="45" y="11"/><use href="#m" x="70" y="10"/><use href="#l" x="95" y="12"/><use href="#m" x="120" y="11"/><use href="#l" x="145" y="14"/><use href="#m" x="170" y="12"/><use href="#l" x="195" y="15"/><use href="#m" x="220" y="13"/><use href="#l" x="245" y="16"/><use href="#m" x="270" y="14"/><use href="#l" x="295" y="17"/><use href="#m" x="320" y="15"/><use href="#l" x="345" y="18"/><use href="#m" x="370" y="16"/><use href="#l" x="395" y="19"/><use href="#m" x="420" y="17"/><use href="#l" x="445" y="19"/><use href="#m" x="470" y="17"/><use href="#l" x="495" y="20"/><use href="#m" x="520" y="18"/><use href="#l" x="545" y="20"/><use href="#m" x="570" y="18"/><use href="#l" x="595" y="20"/><use href="#m" x="620" y="18"/><use href="#l" x="645" y="20"/><use href="#m" x="670" y="18"/><use href="#l" x="695" y="20"/><use href="#m" x="720" y="18"/><use href="#l" x="745" y="19"/><use href="#m" x="770" y="17"/><use href="#l" x="795" y="19"/><use href="#m" x="820" y="16"/><use href="#l" x="845" y="18"/><use href="#m" x="870" y="16"/><use href="#l" x="895" y="17"/><use href="#m" x="920" y="15"/><use href="#l" x="945" y="16"/><use href="#m" x="970" y="14"/><use href="#l" x="995" y="15"/><use href="#m" x="1020" y="13"/><use href="#l" x="1045" y="14"/><use href="#m" x="1070" y="11"/><use href="#l" x="1095" y="13"/><use href="#m" x="1120" y="10"/><use href="#l" x="1145" y="11"/><use href="#m" x="1170" y="9"/><use href="#l" x="1195" y="10"/></svg></div>
 
-<nav><div class="wrap"><b>कामधेनु गौशाला</b><a href="#seva">सेवा</a><a href="#gausadan">गौ सदन</a><a href="#jhalak">झलक</a><a href="#judein">जुड़ें</a><a href="#sampark">संपर्क</a><a class="cta" href="#daan">सहयोग करें</a></div></nav>
+<nav><div class="wrap"><b>कामधेनु गौशाला</b><a href="#seva">सेवा</a><a href="#gausadan">गौ सदन</a><a href="#aabhar">आभार</a><a href="#jhalak">झलक</a><a href="#judein">जुड़ें</a><a href="#sampark">संपर्क</a><a class="cta" href="#daan">सहयोग करें</a></div></nav>
 
 <header class="hero">
   <div class="txt">
@@ -154,13 +159,100 @@ footer a{color:#ffd27a}
     <div>
       <div class="ph"><img src="img/sadan.jpg" alt="निर्माणाधीन गौ सदन, स्लैब की शटरिंग" loading="lazy"></div>
       <div class="stats">
-        <div class="stat"><b id="kj-total">₹6,92,001</b><span>गौ सदन के लिए अब तक जुटा सहयोग</span></div>
-        <div class="stat"><b>60+</b><span>परिवार, दुकानें और संस्थाएँ</span></div>
+        <div class="stat"><b id="kj-total">₹7,23,401</b><span>गौ सदन के लिए अब तक जुटा सहयोग</span></div>
+        <div class="stat"><b>80</b><span>परिवार, दुकानें और संस्थाएँ</span></div>
       </div>
-      <div class="bar" id="kj-bar" role="img" aria-label="स्लैब के लक्ष्य लगभग ₹30 लाख में से ₹6.92 लाख जुटे"><i></i></div>
-      <div class="barlab"><span id="kj-lakh">₹6.92 लाख जुटे</span><span id="kj-goal">स्लैब का लक्ष्य: लगभग ₹30 लाख</span></div>
+      <div class="bar" id="kj-bar" role="img" aria-label="स्लैब के लक्ष्य लगभग ₹30 लाख में से ₹7.23 लाख जुटे"><i></i></div>
+      <div class="barlab"><span id="kj-lakh">₹7.23 लाख जुटे</span><span id="kj-goal">स्लैब का लक्ष्य: लगभग ₹30 लाख</span></div>
     </div>
   </div>
+</div></section>
+
+<section class="band" id="aabhar"><div class="wrap">
+  <h2>आभार: गौ सदन के सहयोगी</h2>
+  <p>गौ सदन के निर्माण में सहयोग देने वाले सभी परिवारों, दुकानों और संस्थाओं का हृदय से आभार। यह सूची गौ कल्याण सभा के रजिस्टर से है और नया सहयोग आने पर बढ़ती रहेगी। राशि यहाँ नहीं लिखी गई है, क्योंकि हर सहयोग बराबर मूल्यवान है।</p>
+  <ol class="donors">
+      <li>Sh. Sunil Kumar Sharma <span>Village Samkeri P.O. Mundkhar</span></li>
+      <li>Sh. Ram Lal Bhardwaj <span>Hamirpur</span></li>
+      <li>Sh. Surender Sethu <span>Mundkhar, Hamirpur</span></li>
+      <li>Senior Citizen Council <span>Hamirpur</span></li>
+      <li>Sh. Pritam Lal <span>Village Garsar P.O. Bharari</span></li>
+      <li>Sh. Parkash Chand Verma <span>Village Chamyogi P.O. Karohta</span></li>
+      <li>Sh. Amar Chand <span>Sarwin</span></li>
+      <li>Smt. Ajudhya Devi <span>Samkeri</span></li>
+      <li>Shri Avdesh Verma <span>U.K. (Delhi)</span></li>
+      <li>Sh. Jagdish Chand <span>Jahu</span></li>
+      <li>Sh. Rattan Chand <span>Village Kanghughatti P.O. Jahu</span></li>
+      <li>Sh. Lal Bahadur Sharma <span>VPO Mundkhar</span></li>
+      <li>Sh. Daler Singh Thakur <span>VPO Mundkhar</span></li>
+      <li>Sh. Karam Chand Sharma <span>VPO Mundkhar</span></li>
+      <li>Sh. Purshotam Lal <span>Village Manwin P.O. Lagmanwin</span></li>
+      <li>Sh. Manohar Lal <span>Hamirpur</span></li>
+      <li>Sh. Puran Chand Katoch <span>Village Manoh P.O. Karohta</span></li>
+      <li>Sh. Ramesh Chand <span>Village Tihra P.O. Ladraur</span></li>
+      <li>Smt. Raj Kumari Sharma <span>Dosarka, Hamirpur</span></li>
+      <li>Shri Vinod Kumar <span>VPO Mundkhar</span></li>
+      <li>Smt. Biansa Devi <span>Village Ramehra</span></li>
+      <li>Smt. Shukla Sharma <span>Delhi</span></li>
+      <li>Sh. Pyar Chand Rana <span>VPO Karohta</span></li>
+      <li>Sh. Om Parkash Chandel <span>Village Tal</span></li>
+      <li>Sh. Siri Ram <span>Mundkhar</span></li>
+      <li>Sh. Kuldeep, Principal (Retd.) <span>Baroha</span></li>
+      <li>Sh. Hans Raj <span>Hira Nagar, Hamirpur</span></li>
+      <li>Sh. Jai Dai <span>Jahu</span></li>
+      <li>Sh. Ashok Sharma <span>Village Mattan Sidh</span></li>
+      <li>Sh. Kulwant Singh Thakur <span>Village Tikkar, Tehsil Ghumarwin</span></li>
+      <li>Sh. Deep Raj <span>Village Darbiar P.O. Himnur</span></li>
+      <li>Sh. Hans Raj Naik <span>Village Balli P.O. Kot</span></li>
+      <li>Smt. Sheela Devi <span>Village Hour P.O. Jahu</span></li>
+      <li>Sh. Des Raj <span>Village Samkeri P.O. Mundkhar</span></li>
+      <li>Sh. Ashwani Katna <span>Pakkabharoh, Hamirpur</span></li>
+      <li>Sh. Ranbir Verma <span>Village Loharwin P.O. Jakhyol</span></li>
+      <li>Sh. Rattan Chand Kharsal <span>VPO Baggain Kharsal</span></li>
+      <li>Sh. Sushil Kumar <span>Pratap Nagar, Hamirpur</span></li>
+      <li>Smt. Nirantla Devi <span>Hamirpur</span></li>
+      <li>Sh. Shyam Chandel <span>Royal Furniture</span></li>
+      <li>Sh. Aashish Kapoor <span>Hamirpur</span></li>
+      <li>Panchwati General Store <span>Hamirpur</span></li>
+      <li>Sh. M. G. Sharma Anu <span>Hamirpur</span></li>
+      <li>Sh. Ishan Sharma <span>VPO Patta</span></li>
+      <li>Sh. Vineet Ji <span>Village Bum</span></li>
+      <li>Smt. Shashi Agarwal <span>Bangalore</span></li>
+      <li>Shashi Pal <span>NRI, America</span></li>
+      <li>Sh. Ajay Sharma <span>Hamirpur</span></li>
+      <li>Sh. Subhash Sharma <span>Hamirpur</span></li>
+      <li>Sh. Vijay Kumar <span>Patanjali, Hamirpur</span></li>
+      <li>Sh. Baldev Chauhan <span>Partap Nagar, Hamirpur</span></li>
+      <li>Smt. Tara Devi <span>Village Sarwin</span></li>
+      <li>Sh. Ranjan Ji</li>
+      <li>Sh. Raj Kumar <span>Village Samkeri P.O. Mundkhar</span></li>
+      <li>Sh. Ramesh Sharma <span>Kanghughatti</span></li>
+      <li>Sh. Sanjeev Kumar <span>Bajaj Agency, Hamirpur</span></li>
+      <li>Sh. K.K. Bhardwaj <span>Hamirpur</span></li>
+      <li>Sh. Satish, SHO (Retd.)</li>
+      <li>Er. Rajan Gupta <span>Hamirpur</span></li>
+      <li>Sh. Suresh Kumar, Principal <span>Jamli</span></li>
+      <li>Sh. Jagat Ram <span>Village Darun</span></li>
+      <li>Sh. Amin Chand <span>Gawata</span></li>
+      <li>Sh. Gandhi Ram <span>Village Tal</span></li>
+      <li>Shri Hanuman Singh <span>Rajasthan</span></li>
+      <li>Sh. Rahul Taneja <span>Mohali</span></li>
+      <li>Sh. Wattan Singh <span>Mehalla</span></li>
+      <li>Late Sh. Yatish Bhandari</li>
+      <li>Sh. Yog Parkash Nanda <span>Hamirpur</span></li>
+      <li>Sub. Karam Singh</li>
+      <li>Dr. Tamanna <span>Shimla</span></li>
+      <li>Smt. Maya Devi <span>Village Samkeri</span></li>
+      <li>Sh. Shubham Verma <span>VPO Jahu</span></li>
+      <li>Sh. Vinod Kumar</li>
+      <li>Smt. Deepa Sharma <span>Delhi</span></li>
+      <li>Sh. Nishant Kumar <span>Dhalwan</span></li>
+      <li>Smt. Ranjna Ji</li>
+      <li>Smt. Ajudhya Devi <span>Mundkhar</span></li>
+      <li>Sh. M K Dubey <span>Hamirpur</span></li>
+  </ol>
+  <p class="gupt">और 2 गुप्त दानी, जिनका नाम उनकी इच्छा से नहीं लिखा गया। 🙏</p>
+  <p class="gupt">आपका नाम छूट गया हो या ग़लत लिखा हो, तो कृपया <a href="tel:+917018772733">+91 70187 72733</a> पर बताएँ।</p>
 </div></section>
 
 <section class="band" id="jhalak"><div class="wrap">
@@ -239,11 +331,12 @@ for(const b of document.querySelectorAll('.copy')){
 /* कुल जमा Google Sheet "Gaushala Website - Kul Jama (public)" से आता है; न मिले तो ऊपर लिखी संख्या ही दिखती है */
 (function(){
   var URL='https://docs.google.com/spreadsheets/d/1_GBU64gVtEa7OBkmKX8ZTg0G5BiyFP8EENiHD_dhbh8/gviz/tq?tqx=out:csv';
+  var BASE=723401; /* सभा की 80 नामों वाली सूची का जोड़ (दिसंबर 2026); शीट इससे कम दिखाए तो यही रहेगा */
   function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
   function lakh(n){return '₹'+(n/100000).toFixed(2).replace(/\.?0+$/,'')+' लाख';}
   fetch(URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
     var d={};t.trim().split(/\r?\n/).forEach(function(l){var c=l.match(/"([^"]*)"/g);if(c&&c.length>1)d[c[0].slice(1,-1)]=c[1].slice(1,-1).replace(/[^0-9.]/g,'');});
-    var tot=parseFloat(d.total),goal=parseFloat(d.goal);
+    var tot=Math.max(parseFloat(d.total)||0,BASE),goal=parseFloat(d.goal);
     if(!(tot>0&&goal>0))return;
     var pct=Math.min(100,tot/goal*100);
     document.getElementById('kj-total').textContent=inr(tot);
