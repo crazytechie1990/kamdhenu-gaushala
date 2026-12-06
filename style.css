@@ -81,7 +81,7 @@ footer a{color:#ffd27a}
 .donors li::before{counter-increment:d;content:counter(d);position:absolute;left:0;top:7px;color:var(--sindoor);font-size:14px;font-weight:700}
 .donors li span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 .gupt{color:var(--soft);font-size:16px;margin:6px 0 0}
-@media(max-width:640px){nav .wrap{overflow-x:auto;flex-wrap:nowrap}nav b{display:none}.row dt{width:100%}}
+@media(max-width:640px){nav .wrap{overflow-x:auto;flex-wrap:nowrap}nav b{display:none}nav a{white-space:nowrap;font-size:14px}nav .wrap{gap:4px 16px}.row dt{width:100%}}
 .pagehead{background:#2b170c url(img/hero.jpg) center 40%/cover;position:relative;color:#fff3dc;padding:clamp(60px,9vw,120px) max(5vw,18px) clamp(34px,5vw,60px)}
 .pagehead::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(43,23,12,.45),rgba(43,23,12,.9))}
 .pagehead .wrap{position:relative}.pagehead h1{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(36px,6vw,64px);margin:0 0 .2em;color:#fff3dc}
