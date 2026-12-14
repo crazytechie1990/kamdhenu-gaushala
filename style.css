@@ -47,7 +47,7 @@ nav a.cta{background:var(--sindoor);color:#fff7e8;padding:8px 18px;border-radius
 .stat b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.1;color:var(--sindoor);white-space:nowrap}
 .stat span{color:var(--soft);font-size:15px}
 .bar{height:22px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;width:24.1%;transition:width 1s ease;background:linear-gradient(90deg,#7a1414,var(--haldi));border-radius:999px}
+.bar i{display:block;height:100%;width:29%;transition:width 1s ease;background:linear-gradient(90deg,#7a1414,var(--haldi));border-radius:999px}
 .barlab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:15px;color:var(--soft);margin-top:6px}
 .steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
